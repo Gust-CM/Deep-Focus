@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Deep-Focus — Herramienta de productividad Zen para programadores y escritores." />
+  <title>Deep-Focus — Flujo Total</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <main class="app-container" id="app">
+
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-glyph" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="16" cy="16" r="7"  stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="16" cy="16" r="1.8" fill="currentColor"/>
+        </svg>
+        <h1 class="brand-name">deep<span class="brand-accent">focus</span></h1>
+      </div>
+      <p class="brand-tagline"><em>Minimalismo Radical</em> &middot; Estado de Flujo Total</p>
+    </header>
+
+    <section class="focus-toggle-section" aria-label="Control de modo enfoque">
+      <button class="focus-toggle-btn" id="focusToggle" aria-pressed="false">
+        <span class="toggle-track" aria-hidden="true">
+          <span class="toggle-thumb"></span>
+        </span>
+        <span class="toggle-label" id="toggleLabel">Activar Modo Enfoque</span>
+      </button>
+      <p class="toggle-hint" id="toggleHint" aria-live="polite">Presiona para iniciar tu estado de flujo</p>
+    </section>
+
+    <section class="timer-section" aria-label="Cronómetro Pomodoro">
+
+      <nav class="session-tabs" role="tablist" aria-label="Tipo de sesión">
+        <button class="tab tab--active" role="tab" aria-selected="true"  data-minutes="25" id="tab-focus">Enfoque</button>
+        <button class="tab" role="tab" aria-selected="false" data-minutes="5"  id="tab-short">Descanso Corto</button>
+        <button class="tab" role="tab" aria-selected="false" data-minutes="15" id="tab-long">Descanso Largo</button>
+      </nav>
+
+      <div class="timer-ring-wrap" id="timerRingWrap">
+        <svg class="timer-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="glow-filter" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="tick-marks">
+            <line x1="150" y1="16"  x2="150" y2="28"  stroke="currentColor" stroke-width="1.5"/>
+            <line x1="221" y1="37"  x2="214" y2="49"  stroke="currentColor" stroke-width="1"/>
+            <line x1="271" y1="99"  x2="259" y2="106" stroke="currentColor" stroke-width="1"/>
+            <line x1="284" y1="150" x2="272" y2="150" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="271" y1="201" x2="259" y2="194" stroke="currentColor" stroke-width="1"/>
+            <line x1="221" y1="263" x2="214" y2="251" stroke="currentColor" stroke-width="1"/>
+            <line x1="150" y1="284" x2="150" y2="272" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="79"  y1="263" x2="86"  y2="251" stroke="currentColor" stroke-width="1"/>
+            <line x1="29"  y1="201" x2="41"  y2="194" stroke="currentColor" stroke-width="1"/>
+            <line x1="16"  y1="150" x2="28"  y2="150" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="29"  y1="99"  x2="41"  y2="106" stroke="currentColor" stroke-width="1"/>
+            <line x1="79"  y1="37"  x2="86"  y2="49"  stroke="currentColor" stroke-width="1"/>
+          </g>
+          <circle class="ring-track"    cx="150" cy="150" r="126"/>
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="126"/>
+          <circle class="ring-glow"     cx="150" cy="150" r="126" filter="url(#glow-filter)"/>
+        </svg>
+
+        <div class="timer-center">
+          <span class="session-badge" id="sessionBadge">&#x25CB;&ensp;ENFOQUE</span>
+          <time class="timer-display" id="timerDisplay" datetime="PT25M">25:00</time>
+          <span class="timer-status" id="timerStatus" aria-live="polite">listo</span>
+        </div>
+      </div>
+
+      <div class="timer-controls" role="group" aria-label="Controles del cronómetro">
+        <button class="ctrl-btn ctrl-btn--secondary" id="resetBtn" aria-label="Reiniciar">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        </button>
+        <button class="ctrl-btn ctrl-btn--primary" id="startBtn" aria-label="Iniciar / Pausar">
+          <i class="fa-solid fa-play" id="startIcon" aria-hidden="true"></i>
+        </button>
+        <button class="ctrl-btn ctrl-btn--secondary" id="skipBtn" aria-label="Saltar">
+          <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <section class="tasks-section" aria-label="Metas del día">
+
+      <div class="tasks-header">
+        <h2 class="tasks-title">Metas de Hoy</h2>
+        <span class="tasks-count" id="tasksCount" aria-live="polite">0 / 0</span>
+      </div>
+
+      <div class="add-task-row" role="form" aria-label="Añadir meta">
+        <input
+          type="text"
+          class="add-task-input"
+          id="taskInput"
+          placeholder="¿Cuál es tu próxima intención?"
+          maxlength="100"
+          autocomplete="off"
+          aria-label="Nueva meta"
+        />
+        <button class="add-task-btn" id="addTaskBtn" aria-label="Añadir">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-label="Lista de metas" aria-live="polite"></ul>
+
+      <div class="empty-state" id="emptyState" aria-hidden="true">
+        <svg class="empty-glyph" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1"/>
+          <line x1="14" y1="24" x2="34" y2="24" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="24" y1="14" x2="24" y2="34" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
+        <p>Aún sin metas.<br/>Añade tu primera intención del día.</p>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <p>deep<strong>focus</strong> &mdash; Flujo sin fricción &mdash; <em>El tiempo es tu único recurso</em></p>
+    </footer>
+
+  </main>
+
+  <div class="session-overlay" id="sessionOverlay" role="dialog" aria-modal="true" aria-label="Sesión completada" hidden>
+    <div class="session-card">
+      <svg class="session-card__glyph" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 30 L26 40 L44 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="session-card__title">Sesión Completada</h2>
+      <p class="session-card__body">Has alcanzado el flujo total.<br/>Toma un momento antes de continuar.</p>
+      <button class="session-card__btn" id="overlayDismiss">Continuar el Camino</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
